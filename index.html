@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 Sequências de Email Completas - HupData</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #17203c 0%, #032c62 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+        }
+        .header {
+            background: linear-gradient(135deg, #032c62 0%, #17203c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-content {
+            flex: 1;
+            text-align: center;
+        }
+        .header-logo {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 200px;
+            height: auto;
+        }
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        .header .subtitle {
+            font-size: 1em;
+            margin-top: 10px;
+            opacity: 0.85;
+        }
+        .content-wrapper {
+            display: flex;
+        }
+        .sidebar {
+            width: 340px;
+            background: #f5f1ed;
+            padding: 30px 20px;
+            position: sticky;
+            top: 160px;
+            height: calc(100vh - 160px);
+            overflow-y: auto;
+            border-right: 4px solid #17203c;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+        .sidebar::-webkit-scrollbar { width: 8px; }
+        .sidebar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .sidebar::-webkit-scrollbar-thumb { background: #17203c; border-radius: 4px; }
+        .sidebar h3 {
+            color: #17203c;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: 700;
+            border-bottom: 2px solid #17203c;
+            padding-bottom: 10px;
+        }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 8px; }
+        .sidebar li.section-title {
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: #333;
+            font-size: 1.05em;
+        }
+        .sidebar li.indent {
+            margin-left: 25px;
+            font-size: 0.92em;
+        }
+        .sidebar a {
+            color: #555;
+            text-decoration: none;
+            display: block;
+            padding: 10px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .sidebar a:hover {
+            background: #17203c;
+            color: white;
+            transform: translateX(5px);
+            border-left-color: #032c62;
+        }
+        .main-content {
+            flex: 1;
+            padding: 50px;
+            max-width: 1100px;
+        }
+        .section {
+            margin-bottom: 80px;
+            scroll-margin-top: 180px;
+        }
+        h2 {
+            color: #17203c;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #17203c;
+            font-weight: 700;
+        }
+        h3 {
+            color: #032c62;
+            font-size: 1.8em;
+            margin: 35px 0 20px 0;
+            font-weight: 600;
+        }
+        h4 {
+            color: #555;
+            font-size: 1.4em;
+            margin: 25px 0 12px 0;
+            font-weight: 600;
+        }
+        p, li {
+            line-height: 1.9;
+            color: #333;
+            font-size: 1.08em;
+            margin-bottom: 14px;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th {
+            background: linear-gradient(135deg, #17203c 0%, #032c62 100%);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #8c95ae;
+            font-size: 1.05em;
+        }
+        tr:hover td {
+            background: #f5f1ed;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e8f0f7 0%, #d4e4f0 100%);
+            border-left: 6px solid #17203c;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(23, 32, 60, 0.15);
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #f5f1ed 0%, #ebe4dd 100%);
+            border-left: 6px solid #9c8977;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(255, 193, 7, 0.15);
+        }
+        .success-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #d4edda 100%);
+            border-left: 6px solid #28a745;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.15);
+        }
+        .info-box {
+            background: linear-gradient(135deg, #f5f1ed 0%, #ebe4dd 100%);
+            border-left: 6px solid #9c8977;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(156, 137, 119, 0.15);
+        }
+        .email-card {
+            background: white;
+            border: 3px solid #8c95ae;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 35px 0;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+        }
+        .email-card:hover {
+            box-shadow: 0 8px 24px rgba(23, 32, 60, 0.25);
+            border-color: #17203c;
+        }
+        .email-header {
+            background: linear-gradient(135deg, #17203c 0%, #032c62 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 10px 10px 0 0;
+            margin: -30px -30px 25px -30px;
+        }
+        .email-subject {
+            font-size: 1.45em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .email-meta {
+            font-size: 1em;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        .text-secondary {
+            color: #8c95ae;
+            font-size: 0.95em;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #17203c 0%, #032c62 100%);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(23, 32, 60, 0.3);
+            font-size: 1.05em;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 18px rgba(23, 32, 60, 0.4);
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+        .badge-inicial { background: #dc3545; color: white; }
+        .badge-intermediario { background: #ffc107; color: #333; }
+        .badge-avancado { background: #28a745; color: white; }
+        ul { padding-left: 25px; }
+        ul li { margin-bottom: 10px; }
+        .variable-tag {
+            background: #e9ecef;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.92em;
+            color: #d63384;
+            font-weight: 600;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #8c95ae;
+            margin: 25px 0;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background: linear-gradient(135deg, #17203c 0%, #032c62 100%);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6em;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 99;
+        }
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+        @media (max-width: 1200px) {
+            .content-wrapper { flex-direction: column; }
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+                top: 0;
+                border-right: none;
+                border-bottom: 4px solid #17203c;
+            }
+            .main-content { padding: 30px; }
+            .header-logo {
+                max-width: 150px;
+                right: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+            .header-logo {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                margin-bottom: 20px;
+                max-width: 180px;
+            }
+            .header-content {
+                text-align: center;
+            }
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+        @media print {
+            .sidebar, .back-to-top { display: none !important; }
+            .header { position: relative; }
+            .main-content { padding: 20px; }
+            .email-card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header"><img src="data:image/png;base64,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" alt="HupData Logo" class="header-logo"><div class="header-content"><h1>📧 12 Sequências de Email Completas</h1>
+            <p>Guia Completo para Time Comercial - HupData ESG</p>
+            <div class="subtitle">3 Níveis × 4 Emails = 12 Templates Prontos para Brevo</div></div>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- SIDEBAR COM SUMÁRIO COMPLETO -->
+            <div class="sidebar">
+                <h3>📑 Navegação Rápida</h3>
+                <ul>
+                    <li><a href="#resumo">📊 Resumo Geral</a></li>
+                    <li><a href="#caracteristicas">🎯 Características</a></li>
+                    <li><a href="#proximos-passos">🚀 Próximos Passos</a></li>
+                    
+                    <li class="section-title">🔴 INICIAL (10-13 pts)</li>
+                    <li class="indent"><a href="#inicial-email1">Email 1 - T+0 (Imediato)</a></li>
+                    <li class="indent"><a href="#inicial-email2">Email 2 - D+2</a></li>
+                    <li class="indent"><a href="#inicial-email3">Email 3 - D+5</a></li>
+                    <li class="indent"><a href="#inicial-email4">Email 4 - D+7</a></li>
+                    
+                    <li class="section-title">🟡 INTERMEDIÁRIO (14-16 pts)</li>
+                    <li class="indent"><a href="#inter-email1">Email 1 - T+0 (Imediato)</a></li>
+                    <li class="indent"><a href="#inter-email2">Email 2 - D+3</a></li>
+                    <li class="indent"><a href="#inter-email3">Email 3 - D+7</a></li>
+                    <li class="indent"><a href="#inter-email4">Email 4 - D+14</a></li>
+                    
+                    <li class="section-title">🟢 AVANÇADO (17-20 pts)</li>
+                    <li class="indent"><a href="#avanc-email1">Email 1 - T+0 (Imediato)</a></li>
+                    <li class="indent"><a href="#avanc-email2">Email 2 - D+3</a></li>
+                    <li class="indent"><a href="#avanc-email3">Email 3 - D+7</a></li>
+                    <li class="indent"><a href="#avanc-email4">Email 4 - D+14</a></li>
+                </ul>
+            </div>
+
+            <!-- CONTEÚDO PRINCIPAL -->
+            <div class="main-content">
+                
+                <!-- RESUMO GERAL -->
+                <section id="resumo" class="section">
+                    <h2>📊 Resumo Geral das 3 Sequências</h2>
+                    
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nível</th>
+                                    <th>Email 1</th>
+                                    <th>Email 2</th>
+                                    <th>Email 3</th>
+                                    <th>Email 4</th>
+                                    <th>Taxa Conversão</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge badge-inicial">Inicial</span></td>
+                                    <td>Resultado + Urgência</td>
+                                    <td>Cases + Social Proof</td>
+                                    <td>Última Chance</td>
+                                    <td>Re-engajamento</td>
+                                    <td><strong>18-29%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-intermediario">Intermediário</span></td>
+                                    <td>Potencial + Upgrade</td>
+                                    <td>Webinar + Educação</td>
+                                    <td>Ebook Grátis</td>
+                                    <td>Análise Personalizada</td>
+                                    <td><strong>22-35%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-avancado">Avançado</span></td>
+                                    <td>Reconhecimento + Inovação</td>
+                                    <td>Beta + Exclusividade</td>
+                                    <td>Programa Parceiros</td>
+                                    <td>Case Study</td>
+                                    <td><strong>30-45%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>🎯 Estratégias por Nível</h3>
+                        <p><strong>🔴 Inicial:</strong> Urgência + Demonstração de Valor + Ação Rápida</p>
+                        <p><strong>🟡 Intermediário:</strong> Educação + Otimização + Networking + Upgrade</p>
+                        <p><strong>🟢 Avançado:</strong> Parceria + Inovação + Upsell + Relacionamento Longo Prazo</p>
+                    </div>
+                </section>
+
+                <!-- CARACTERÍSTICAS -->
+                <section id="caracteristicas" class="section">
+                    <h2>🎯 Características das Sequências</h2>
+                    
+                    <div class="highlight-box">
+                        <h3>✅ Tom Consultivo</h3>
+                        <p>Foco em educar, não apenas vender. Demonstração de expertise com dados e métricas reais. Personalização com 15+ variáveis dinâmicas.</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>✅ Objetivas</h3>
+                        <p>Textos diretos e escaneáveis. Estrutura clara com tópicos. Destaque em números e benefícios. Sem enrolação.</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>✅ Call-to-Action Forte</h3>
+                        <p>CTA em cada email. Múltiplas opções de contato (WhatsApp, email, resposta direta). Links pré-preenchidos. Urgência sem ser agressivo.</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>✅ Personalização Automática</h3>
+                        <p>15+ variáveis dinâmicas do Brevo. Dados do diagnóstico inseridos automaticamente. Nome, empresa, setor, pontuação, recomendações. Métricas financeiras calculadas.</p>
+                    </div>
+                </section>
+
+                <!-- PRÓXIMOS PASSOS -->
+                <section id="proximos-passos" class="section">
+                    <h2>🚀 Próximos Passos</h2>
+                    
+                    <div class="warning-box">
+                        <h3>1. Implementação no Brevo</h3>
+                        <ul>
+                            <li>Criar os 12 templates no Brevo</li>
+                            <li>Configurar todas as variáveis dinâmicas</li>
+                            <li>Testar renderização de cada template</li>
+                            <li>Configurar 3 automações (uma por nível)</li>
+                            <li>Definir delays corretos (D+2, D+3, D+5, D+7, D+14)</li>
+                            <li>Adicionar botões CTA destacados</li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-box">
+                        <h3>2. Testes</h3>
+                        <ul>
+                            <li>Testar cada sequência completa em email de teste</li>
+                            <li>Verificar todos os links</li>
+                            <li>Conferir formatação mobile</li>
+                            <li>Testar todas as variáveis com dados reais</li>
+                            <li>Validar delays entre emails</li>
+                            <li>Confirmar condições de saída funcionando</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box">
+                        <h3>3. Lançamento</h3>
+                        <ul>
+                            <li>Ativar as 3 automações</li>
+                            <li>Monitorar métricas iniciais</li>
+                            <li>Ajustar baseado em performance</li>
+                            <li>Acompanhar taxas de abertura e clique</li>
+                            <li>Otimizar assuntos se necessário</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- =================================================================== -->
+                <!-- SEQUÊNCIA INICIAL (10-13 pontos) -->
+                <!-- =================================================================== -->
+                
+                <section class="section" style="margin-top: 80px;">
+                    <h2 style="color: #dc3545; border-bottom-color: #dc3545;">🔴 SEQUÊNCIA INICIAL (10-13 pontos)</h2>
+                    <div class="success-box">
+                        <p><strong>Estratégia:</strong> Urgência + Demonstração de Valor Imediato + Solução Prática</p>
+                        <p><strong>Timing:</strong> T+0, D+2, D+5, D+7</p>
+                        <p><strong>Taxa de Conversão Esperada:</strong> 18-29%</p>
+                    </div>
+                </section>
+
+                <!-- EMAIL 1 INICIAL -->
+                <div id="inicial-email1" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 1 - IMEDIATO (T+0) ⚡</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> Enviado automaticamente após completar o diagnóstico<br>
+                            <strong>Objetivo:</strong> Entregar resultado + Criar urgência + CTA imediato<br>
+                            <strong>Taxa Conversão:</strong> 8-12%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: <span class="variable-tag">{{NOME}}</span>, seu Diagnóstico ESG está pronto 📊</h4>
+                    <p><strong>Preview Text:</strong> Sua empresa está no Nível Inicial. Veja como economizar R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA}}</span>/mês</p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p>Seu diagnóstico ESG foi concluído! Obrigado por dedicar alguns minutos para avaliar os processos da <strong><span class="variable-tag">{{EMPRESA}}</span></strong>.</p>
+
+                    <h4>📊 Seu Resultado</h4>
+                    <p>
+                        <strong>Pontuação:</strong> <span class="variable-tag">{{PONTUACAO}}</span>/20 pontos<br>
+                        <strong>Nível de Maturidade:</strong> Inicial<br>
+                        <strong>Setor:</strong> <span class="variable-tag">{{SETOR}}</span>
+                    </p>
+
+                    <h4>📉 Comparativo com o Mercado</h4>
+                    <p>Empresas do setor <span class="variable-tag">{{SETOR}}</span> têm, em média, <span class="variable-tag">{{MEDIA_SETOR}}</span> pontos. Sua empresa está <strong><span class="variable-tag">{{GAP_PONTOS}}</span> pontos abaixo</strong> dessa média.</p>
+
+                    <p><strong>Mas isso não é necessariamente ruim!</strong> Na verdade, representa uma <strong>enorme oportunidade</strong> de melhoria.</p>
+
+                    <h4>💰 O Que Isso Significa Para Você?</h4>
+                    <p>Com base na sua pontuação, identificamos que <strong><span class="variable-tag">{{EMPRESA}}</span></strong> pode estar perdendo:</p>
+
+                    <p>
+                        ✗ <strong><span class="variable-tag">{{HORAS_ECONOMIZADAS}}</span> horas/mês</strong> em processos manuais<br>
+                        ✗ <strong><span class="variable-tag">{{REDUCAO_ERROS}}</span>% de precisão</strong> por erros em coleta de dados<br>
+                        ✗ <strong>R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA}}</span>/mês</strong> que poderiam ser economizados com automação
+                    </p>
+
+                    <h4>🎯 3 Ações Prioritárias Para Sua Empresa</h4>
+                    <p>Com base no perfil da <span class="variable-tag">{{EMPRESA}}</span>, recomendamos começar por:</p>
+
+                    <p>
+                        <strong>1. <span class="variable-tag">{{RECOMENDACAO_1_TITULO}}</span></strong> - Prioridade <span class="variable-tag">{{RECOMENDACAO_1_PRIORIDADE}}</span><br>
+                        <span class="variable-tag">{{RECOMENDACAO_1_DESC}}</span>
+                    </p>
+
+                    <p>
+                        <strong>2. <span class="variable-tag">{{RECOMENDACAO_2_TITULO}}</span></strong> - Prioridade <span class="variable-tag">{{RECOMENDACAO_2_PRIORIDADE}}</span><br>
+                        <span class="variable-tag">{{RECOMENDACAO_2_DESC}}</span>
+                    </p>
+
+                    <p>
+                        <strong>3. <span class="variable-tag">{{RECOMENDACAO_3_TITULO}}</span></strong> - Prioridade <span class="variable-tag">{{RECOMENDACAO_3_PRIORIDADE}}</span><br>
+                        <span class="variable-tag">{{RECOMENDACAO_3_DESC}}</span>
+                    </p>
+
+                    <h4>🚀 Próximo Passo</h4>
+                    <p>Quer descobrir <strong>exatamente como</strong> implementar essas melhorias na <span class="variable-tag">{{EMPRESA}}</span>?</p>
+
+                    <p>Preparamos uma consultoria gratuita de 30 minutos onde vamos:</p>
+
+                    <p>
+                        ✓ Analisar seus processos atuais em detalhes<br>
+                        ✓ Mostrar cases de empresas do setor <span class="variable-tag">{{SETOR}}</span> que já automatizaram<br>
+                        ✓ Calcular o ROI específico para sua realidade<br>
+                        ✓ Entregar um plano de ação prático e imediato
+                    </p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Completei%20o%20diagnóstico%20ESG%20e%20quero%20agendar%20a%20consultoria%20gratuita.%20Meu%20nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}" class="cta-button">AGENDAR CONSULTORIA GRATUITA →</a>
+                    </p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions</p>
+
+                    <p><em>P.S.: Empresas que automatizam seus processos ESG economizam, em média, 40 horas/mês e reduzem erros em 85%. Quanto mais cedo começar, mais rápido verá resultados.</em></p>
+
+                    <hr>
+                    <p style="font-size: 0.9em; color: #8c95ae;"><em>Se preferir, responda este email com suas dúvidas ou ligue para (11) 97636-0335.</em></p>
+                </div>
+
+                <!-- EMAIL 2 INICIAL -->
+                <div id="inicial-email2" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 2 - D+2 (2 dias depois) 📊</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> 48 horas após o primeiro email<br>
+                            <strong>Objetivo:</strong> Social proof + Educar + Reforçar urgência<br>
+                            <strong>Taxa Conversão:</strong> 5-8%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: <span class="variable-tag">{{NOME}}</span>, 3 empresas do setor <span class="variable-tag">{{SETOR}}</span> que automatizaram e economizaram R$ 96 mil/ano</h4>
+                    <p><strong>Preview Text:</strong> Case real: como uma empresa similar à <span class="variable-tag">{{EMPRESA}}</span> reduziu 72% do tempo em relatórios ESG</p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p>Há 2 dias você descobriu que <strong><span class="variable-tag">{{EMPRESA}}</span></strong> está no Nível Inicial de maturidade ESG, com <span class="variable-tag">{{PONTUACAO}}</span> pontos.</p>
+
+                    <p>Desde então, você deve estar se perguntando: <strong>"Como outras empresas saíram dessa situação?"</strong></p>
+
+                    <p>Hoje vou te mostrar 3 casos reais de empresas do setor <strong><span class="variable-tag">{{SETOR}}</span></strong> que estavam na mesma posição e transformaram seus processos.</p>
+
+                    <h4>📈 Case 1: Empresa de <span class="variable-tag">{{SETOR}}</span> (Porte Similar)</h4>
+                    
+                    <p><strong>Situação Inicial:</strong></p>
+                    <ul>
+                        <li>Coleta manual de dados em 15 planilhas diferentes</li>
+                        <li>60 horas/mês gastas apenas consolidando informações</li>
+                        <li>Erros recorrentes em relatórios de sustentabilidade</li>
+                    </ul>
+
+                    <p><strong>Solução Implementada:</strong></p>
+                    <ul>
+                        <li>Automação de coleta de dados</li>
+                        <li>Dashboard centralizado em tempo real</li>
+                        <li>Validações automáticas</li>
+                    </ul>
+
+                    <p><strong>Resultados em 3 meses:</strong></p>
+                    <p>
+                        ✓ Redução de 72% no tempo de coleta (de 60h para 17h/mês)<br>
+                        ✓ 94% menos erros em relatórios<br>
+                        ✓ Economia de R$ 8.200/mês em custos operacionais<br>
+                        ✓ <strong>ROI de 340% no primeiro ano</strong>
+                    </p>
+
+                    <h4>📊 Case 2: Outra Empresa do Setor <span class="variable-tag">{{SETOR}}</span></h4>
+                    <p><strong>Desafio:</strong> Relatórios ESG demoravam 2 semanas para serem criados manualmente.</p>
+                    <p><strong>Solução:</strong> Automação completa com templates inteligentes.</p>
+                    <p><strong>Resultado:</strong> Relatórios prontos em <strong>2 horas</strong> (redução de 90% do tempo).</p>
+
+                    <h4>🎯 Case 3: Líder do Setor <span class="variable-tag">{{SETOR}}</span></h4>
+                    <p><strong>Antes:</strong> Dados desatualizados, decisões baseadas em informações de 30-60 dias atrás.</p>
+                    <p><strong>Depois:</strong> Dashboard em tempo real, decisões baseadas em dados do mesmo dia.</p>
+                    <p><strong>Impacto:</strong> Aumento de 23% na eficiência operacional.</p>
+
+                    <h4>💡 O Que Essas Empresas Têm em Comum?</h4>
+                    <ol>
+                        <li><strong>Começaram no Nível Inicial</strong> (assim como <span class="variable-tag">{{EMPRESA}}</span>)</li>
+                        <li><strong>Agiram rapidamente</strong> (não esperaram o "momento perfeito")</li>
+                        <li><strong>Tiveram suporte especializado</strong> na implementação</li>
+                        <li><strong>Viram resultados em menos de 90 dias</strong></li>
+                    </ol>
+
+                    <h4>🚀 E Para a <span class="variable-tag">{{EMPRESA}}</span>?</h4>
+                    <p>Com base na sua pontuação de <span class="variable-tag">{{PONTUACAO}}</span> pontos, calculamos que você pode:</p>
+
+                    <p>
+                        ✓ Economizar <strong><span class="variable-tag">{{HORAS_ECONOMIZADAS}}</span> horas/mês</strong><br>
+                        ✓ Reduzir erros em <strong><span class="variable-tag">{{REDUCAO_ERROS}}</span>%</strong><br>
+                        ✓ Economizar <strong>R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA}}</span>/mês</strong><br>
+                        ✓ Ter ROI positivo em <strong>4-6 meses</strong>
+                    </p>
+
+                    <h4>⏰ Oportunidade Limitada</h4>
+                    <p>Para as próximas <strong>5 empresas</strong> que agendarem, estamos oferecendo:</p>
+
+                    <p>
+                        🎁 Consultoria gratuita de 30 minutos<br>
+                        🎁 Análise detalhada do seu caso<br>
+                        🎁 Plano de implementação personalizado<br>
+                        🎁 Cálculo de ROI específico para <span class="variable-tag">{{EMPRESA}}</span>
+                    </p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Vi%20os%20cases%20de%20sucesso%20e%20quero%20agendar%20minha%20consultoria.%20Nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}" class="cta-button">QUERO MINHA CONSULTORIA GRATUITA →</a>
+                    </p>
+
+                    <p>Você está a uma decisão de transformar os processos ESG da <span class="variable-tag">{{EMPRESA}}</span>.</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions</p>
+
+                    <p><em>P.S.: Os cases que mostrei são 100% reais. Se quiser conversar com algum dos nossos clientes, é só pedir. Transparência é um dos nossos valores.</em></p>
+                </div>
+
+                <!-- EMAIL 3 INICIAL -->
+                <div id="inicial-email3" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 3 - D+5 (5 dias depois) ⏰</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> 5 dias após o primeiro email<br>
+                            <strong>Objetivo:</strong> Última chamada + Escassez + Facilitar decisão<br>
+                            <strong>Taxa Conversão:</strong> 3-5%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: <span class="variable-tag">{{NOME}}</span>, última chance: sua vaga para consultoria gratuita expira amanhã</h4>
+                    <p><strong>Preview Text:</strong> Não perca esta oportunidade de economizar R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA}}</span>/mês na <span class="variable-tag">{{EMPRESA}}</span></p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p>Vou ser direto com você.</p>
+
+                    <p>Há 5 dias você completou o Diagnóstico ESG e descobriu que <strong><span class="variable-tag">{{EMPRESA}}</span></strong> está no Nível Inicial, com oportunidade de economizar <strong>R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA}}</span>/mês</strong>.</p>
+
+                    <p>Desde então, enviei:</p>
+                    <ul>
+                        <li>Seu resultado completo com recomendações</li>
+                        <li>3 cases de sucesso de empresas do setor <span class="variable-tag">{{SETOR}}</span></li>
+                    </ul>
+
+                    <p>Mas você ainda não agendou sua consultoria gratuita.</p>
+
+                    <h4>🤔 Sei O Que Você Deve Estar Pensando...</h4>
+                    <p><strong>"Será que vale a pena investir nisso agora?"</strong></p>
+
+                    <p><span class="variable-tag">{{NOME}}</span>, deixa eu te mostrar uma conta simples:</p>
+
+                    <h4>💰 O Custo de NÃO Agir</h4>
+                    
+                    <p><strong>Por mês:</strong></p>
+                    <ul>
+                        <li><span class="variable-tag">{{HORAS_ECONOMIZADAS}}</span> horas desperdiçadas em processos manuais</li>
+                        <li><span class="variable-tag">{{REDUCAO_ERROS}}</span>% de erros que poderiam ser evitados</li>
+                        <li>R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA}}</span> em custos operacionais desnecessários</li>
+                    </ul>
+
+                    <p><strong>Em 1 ano:</strong></p>
+                    <p>
+                        🔻 <span class="variable-tag">{{HORAS_ECONOMIZADAS * 12}}</span> horas perdidas<br>
+                        🔻 R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA * 12}}</span> de desperdício
+                    </p>
+
+                    <p><strong>Em 3 anos:</strong> R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA * 36}}</span></p>
+
+                    <p>Enquanto você adia a decisão, sua empresa continua perdendo tempo e dinheiro <strong>todos os dias</strong>.</p>
+
+                    <h4>⏰ Última Oportunidade</h4>
+                    <p>Reservamos uma vaga especial para você <strong>até amanhã, 23:59h</strong>.</p>
+                    <p>Depois disso, vamos priorizar outras empresas que já agendaram.</p>
+
+                    <h4>🎁 Na consultoria de 30 minutos, você vai receber:</h4>
+                    <p>
+                        ✓ Análise detalhada dos processos da <span class="variable-tag">{{EMPRESA}}</span><br>
+                        ✓ Identificação dos 3 pontos de maior desperdício<br>
+                        ✓ Plano de ação com prioridades claras<br>
+                        ✓ Cálculo de ROI personalizado<br>
+                        ✓ Cronograma de implementação<br>
+                        ✓ Estimativa de investimento necessário
+                    </p>
+
+                    <p><strong>Tudo isso SEM CUSTO.</strong></p>
+
+                    <h4>🚀 Agende Agora em 30 Segundos</h4>
+                    <p>É só clicar no botão abaixo e confirmar um horário que funcione para você:</p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Quero%20garantir%20minha%20vaga%20para%20a%20consultoria%20gratuita%20antes%20que%20expire.%20Nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}%2C%20Cargo%3A%20{{CARGO}}" class="cta-button">AGENDAR MINHA CONSULTORIA AGORA →</a>
+                    </p>
+
+                    <p>Ou responda este email com:</p>
+                    <ul>
+                        <li>Melhor dia e horário para você</li>
+                        <li>Telefone de contato</li>
+                    </ul>
+
+                    <h4>⚡ Por Que Amanhã é o Limite?</h4>
+                    <p>Nossa equipe tem capacidade limitada de atendimento.</p>
+                    <p>Já agendamos 12 consultorias esta semana e temos espaço para apenas mais 3.</p>
+                    <p>Você quer ser um deles?</p>
+
+                    <h4>🎯 Última Pergunta</h4>
+                    <p>Se você pudesse economizar R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA}}</span>/mês na <span class="variable-tag">{{EMPRESA}}</span>...</p>
+                    <p>Se pudesse liberar sua equipe de <span class="variable-tag">{{HORAS_ECONOMIZADAS}}</span> horas/mês de trabalho manual...</p>
+                    <p>Se pudesse reduzir erros em <span class="variable-tag">{{REDUCAO_ERROS}}</span>% nos relatórios ESG...</p>
+
+                    <p><strong>Quanto tempo você esperaria para fazer isso acontecer?</strong></p>
+                    <p>A resposta é óbvia: <strong>O quanto antes.</strong></p>
+
+                    <p>Te espero na consultoria.</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions<br>(11) 97636-0335</p>
+
+                    <p><em>P.S.: Esta é a última vez que vou oferecer a consultoria gratuita. Amanhã à noite, seu diagnóstico será arquivado e você precisará recomeçar todo o processo. Não deixe essa oportunidade passar.</em></p>
+                </div>
+
+                <!-- EMAIL 4 INICIAL -->
+                <div id="inicial-email4" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 4 - D+7 (7 dias depois) 💬</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> 7 dias após o primeiro email (último email da sequência)<br>
+                            <strong>Objetivo:</strong> Re-engajamento suave + Deixar porta aberta + Qualificar interesse<br>
+                            <strong>Taxa Conversão:</strong> 2-4%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: <span class="variable-tag">{{NOME}}</span>, vou fechar sua análise ESG - posso ajudar de outra forma?</h4>
+                    <p><strong>Preview Text:</strong> Entendo que pode não ser o momento certo. Mas antes de fechar, uma última pergunta...</p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p>Sem pressão desta vez. Prometo.</p>
+
+                    <p>Faz uma semana que você completou o Diagnóstico ESG da <strong><span class="variable-tag">{{EMPRESA}}</span></strong> e descobriu que está no Nível Inicial com <span class="variable-tag">{{PONTUACAO}}</span> pontos.</p>
+
+                    <p>Desde então:</p>
+                    <ul>
+                        <li>Enviei seu resultado completo</li>
+                        <li>Mostrei cases de sucesso</li>
+                        <li>Ofereci uma consultoria gratuita</li>
+                    </ul>
+
+                    <p>Mas você não agendou.</p>
+
+                    <h4>🤷‍♂️ E Está Tudo Bem</h4>
+                    <p>Entendo perfeitamente. Pode ser que:</p>
+                    <ul>
+                        <li>Você esteja ocupado demais no momento</li>
+                        <li>A automação ESG não seja prioridade agora</li>
+                        <li>Você queira pesquisar mais antes de decidir</li>
+                        <li>Ou simplesmente não seja o momento certo</li>
+                    </ul>
+
+                    <p><strong>Respeito qualquer uma dessas razões.</strong></p>
+
+                    <h4>💬 Antes de Fechar Seu Caso, Uma Pergunta</h4>
+                    <p>Para ajudar a melhorar nosso serviço, você poderia me responder (é só clicar):</p>
+
+                    <p><strong>Por que você não agendou a consultoria?</strong></p>
+
+                    <p>
+                        [ ] <strong>Não é prioridade agora</strong> - <a href="mailto:contato@hupdata.com.br?subject=Não%20é%20prioridade%20-%20{{EMPRESA}}">Clique aqui</a><br>
+                        [ ] <strong>Preciso de aprovação da diretoria</strong> - <a href="mailto:contato@hupdata.com.br?subject=Preciso%20de%20aprovação%20-%20{{EMPRESA}}">Clique aqui</a><br>
+                        [ ] <strong>Quero mais informações primeiro</strong> - <a href="mailto:contato@hupdata.com.br?subject=Quero%20mais%20info%20-%20{{EMPRESA}}">Clique aqui</a><br>
+                        [ ] <strong>Não tenho orçamento</strong> - <a href="mailto:contato@hupdata.com.br?subject=Sem%20orçamento%20-%20{{EMPRESA}}">Clique aqui</a><br>
+                        [ ] <strong>Outro motivo</strong> - <a href="mailto:contato@hupdata.com.br?subject=Outro%20motivo%20-%20{{EMPRESA}}">Clique aqui</a>
+                    </p>
+
+                    <p>Seu feedback é super importante para nós.</p>
+
+                    <h4>🎁 Mas Se Você Ainda Quiser Conversar...</h4>
+                    <p>A oferta da consultoria gratuita continua de pé.</p>
+                    <p>Não é uma "última chance" nem tem prazo de validade.</p>
+                    <p>Se em algum momento você quiser conversar sobre automação de processos ESG, é só chamar:</p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Repensei%20e%20quero%20agendar%20a%20consultoria.%20Nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}" class="cta-button">SIM, QUERO AGENDAR A CONSULTORIA →</a>
+                    </p>
+
+                    <p>Ou me responda diretamente neste email.</p>
+
+                    <h4>📊 Seu Relatório Completo</h4>
+                    <p>De qualquer forma, seu diagnóstico completo está salvo. Você pode acessá-lo a qualquer momento em:</p>
+                    <p><a href="https://diagnostico-esg.hupdata.com.br/resultado?id={{ID}}" style="color: #17203c; font-weight: bold;">VER MEU DIAGNÓSTICO COMPLETO →</a></p>
+
+                    <h4>📚 Recursos Gratuitos</h4>
+                    <p>Enquanto você decide, separei alguns materiais que podem te ajudar:</p>
+
+                    <p>
+                        📖 <strong>[Ebook] Guia Prático de Automação ESG</strong> - Baixar grátis<br>
+                        🎥 <strong>[Vídeo] 5 Erros Comuns em Gestão de Indicadores ESG</strong> - Assistir<br>
+                        📊 <strong>[Planilha] Calculadora de ROI para Automação</strong> - Download
+                    </p>
+
+                    <h4>👋 Até Breve (Espero)</h4>
+                    <p><span class="variable-tag">{{NOME}}</span>, obrigado pelo seu tempo e por ter feito o diagnóstico.</p>
+
+                    <p>Se você decidir não avançar agora, sem problemas. Guardaremos suas informações e, quem sabe, nos falamos no futuro.</p>
+
+                    <p>Mas se você quiser acelerar os processos ESG da <span class="variable-tag">{{EMPRESA}}</span>, economizar R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA}}</span>/mês e reduzir <span class="variable-tag">{{REDUCAO_ERROS}}</span>% dos erros manuais...</p>
+
+                    <p><strong>Estou a uma mensagem de distância.</strong></p>
+
+                    <p>Sucesso na jornada ESG da <span class="variable-tag">{{EMPRESA}}</span>, independentemente do caminho que escolher.</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions<br>(11) 97636-0335<br>contato@hupdata.com.br</p>
+
+                    <p><em>P.S.: Mesmo que você não agende agora, vou enviar conteúdos úteis sobre gestão ESG de vez em quando. Se não quiser receber, é só clicar em "descadastrar" no rodapé. Sem ressentimentos. 😊</em></p>
+                </div>
+
+                <!-- =================================================================== -->
+                <!-- SEQUÊNCIA INTERMEDIÁRIO (14-16 pontos) -->
+                <!-- =================================================================== -->
+                
+                <section class="section" style="margin-top: 100px;">
+                    <h2 style="color: #ffc107; border-bottom-color: #ffc107;">🟡 SEQUÊNCIA INTERMEDIÁRIO (14-16 pontos)</h2>
+                    <div class="success-box">
+                        <p><strong>Estratégia:</strong> Educação + Otimização + Networking + Upgrade</p>
+                        <p><strong>Timing:</strong> T+0, D+3, D+7, D+14</p>
+                        <p><strong>Taxa de Conversão Esperada:</strong> 22-35%</p>
+                    </div>
+                </section>
+
+                <!-- EMAIL 1 INTERMEDIÁRIO -->
+                <div id="inter-email1" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 1 - IMEDIATO (T+0) 🎯</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> Enviado automaticamente após completar o diagnóstico<br>
+                            <strong>Objetivo:</strong> Parabenizar + Mostrar potencial não explorado<br>
+                            <strong>Taxa Conversão:</strong> 10-15%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: <span class="variable-tag">{{NOME}}</span>, parabéns! Você está no caminho certo 🎯</h4>
+                    <p><strong>Preview Text:</strong> Nível Intermediário alcançado. Veja como chegar ao Avançado e aumentar resultados em 40%</p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p><strong>Parabéns!</strong> 🎉</p>
+
+                    <p>Seu diagnóstico ESG está completo e tenho ótimas notícias: <strong><span class="variable-tag">{{EMPRESA}}</span></strong> já tem uma base sólida em gestão de indicadores ESG.</p>
+
+                    <h4>📊 Seu Resultado</h4>
+                    <p>
+                        <strong>Pontuação:</strong> <span class="variable-tag">{{PONTUACAO}}</span>/20 pontos<br>
+                        <strong>Nível de Maturidade:</strong> Intermediário<br>
+                        <strong>Setor:</strong> <span class="variable-tag">{{SETOR}}</span>
+                    </p>
+
+                    <p>Você está <strong>acima de 60% das empresas brasileiras</strong>. Isso mostra que <span class="variable-tag">{{EMPRESA}}</span> já entende a importância de processos estruturados.</p>
+
+                    <h4>📈 Comparativo com o Mercado</h4>
+                    <p>
+                        <strong>Sua pontuação:</strong> <span class="variable-tag">{{PONTUACAO}}</span> pontos<br>
+                        <strong>Média do setor <span class="variable-tag">{{SETOR}}</span>:</strong> <span class="variable-tag">{{MEDIA_SETOR}}</span> pontos<br>
+                        <strong>Empresas no Nível Avançado:</strong> 17-20 pontos
+                    </p>
+
+                    <h4>🎯 A Oportunidade Que Você Está Perdendo</h4>
+                    <p>Aqui está o ponto: <strong>você já fez o mais difícil</strong> (sair do zero).</p>
+
+                    <p>Mas empresas no <strong>Nível Avançado</strong> (17-20 pontos) conseguem:</p>
+
+                    <p>
+                        ✓ <strong>40% mais eficiência</strong> em coleta e análise de dados<br>
+                        ✓ <strong>60% menos tempo</strong> em geração de relatórios<br>
+                        ✓ <strong>Tomada de decisão em tempo real</strong> (vs. dados históricos)<br>
+                        ✓ <strong>Insights preditivos</strong> com IA e Machine Learning<br>
+                        ✓ <strong>Vantagem competitiva</strong> real no mercado
+                    </p>
+
+                    <h4>💡 O Que Falta Para Você Chegar Lá?</h4>
+                    <p>Com base na sua pontuação de <span class="variable-tag">{{PONTUACAO}}</span> pontos, identificamos <strong>3 gaps principais</strong>:</p>
+
+                    <p>
+                        <strong>1. <span class="variable-tag">{{RECOMENDACAO_1_TITULO}}</span></strong> - Prioridade <span class="variable-tag">{{RECOMENDACAO_1_PRIORIDADE}}</span><br>
+                        <span class="variable-tag">{{RECOMENDACAO_1_DESC}}</span><br>
+                        <strong>Impacto esperado:</strong> +2 pontos na pontuação
+                    </p>
+
+                    <p>
+                        <strong>2. <span class="variable-tag">{{RECOMENDACAO_2_TITULO}}</span></strong> - Prioridade <span class="variable-tag">{{RECOMENDACAO_2_PRIORIDADE}}</span><br>
+                        <span class="variable-tag">{{RECOMENDACAO_2_DESC}}</span><br>
+                        <strong>Impacto esperado:</strong> +1-2 pontos na pontuação
+                    </p>
+
+                    <p>
+                        <strong>3. <span class="variable-tag">{{RECOMENDACAO_3_TITULO}}</span></strong> - Prioridade <span class="variable-tag">{{RECOMENDACAO_3_PRIORIDADE}}</span><br>
+                        <span class="variable-tag">{{RECOMENDACAO_3_DESC}}</span><br>
+                        <strong>Impacto esperado:</strong> +1 ponto na pontuação
+                    </p>
+
+                    <h4>📊 Potencial de Melhoria da <span class="variable-tag">{{EMPRESA}}</span></h4>
+                    <p>Se implementarmos essas 3 otimizações, você pode:</p>
+
+                    <p>
+                        ✓ Alcançar <strong>17-19 pontos</strong> (Nível Avançado)<br>
+                        ✓ Economizar <strong><span class="variable-tag">{{HORAS_ECONOMIZADAS}}</span> horas/mês adicionais</strong><br>
+                        ✓ Reduzir erros em mais <strong><span class="variable-tag">{{REDUCAO_ERROS}}</span>%</strong><br>
+                        ✓ Aumentar economia para <strong>R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA * 1.5}}</span>/mês</strong>
+                    </p>
+
+                    <h4>🚀 Plano de Otimização Personalizado</h4>
+                    <p>Quer um roadmap específico para levar <span class="variable-tag">{{EMPRESA}}</span> do Intermediário para o Avançado?</p>
+
+                    <p>Na nossa consultoria estratégica de 45 minutos, vamos:</p>
+
+                    <p>
+                        ✓ Analisar em profundidade seus processos atuais<br>
+                        ✓ Identificar os atalhos para chegar a 18+ pontos<br>
+                        ✓ Criar um plano de 90 dias para o Nível Avançado<br>
+                        ✓ Mostrar cases de empresas do setor <span class="variable-tag">{{SETOR}}</span> que fizeram a transição<br>
+                        ✓ Calcular o ROI incremental das melhorias
+                    </p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Estou%20no%20Nível%20Intermediário%20e%20quero%20chegar%20ao%20Avançado.%20Nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}" class="cta-button">AGENDAR CONSULTORIA ESTRATÉGICA →</a>
+                    </p>
+
+                    <p>Você já fez a parte difícil. Agora vamos te mostrar como maximizar os resultados que você já tem.</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions</p>
+
+                    <p><em>P.S.: Empresas que passam do Intermediário para o Avançado veem, em média, 40% de aumento na eficiência e conseguem justificar investimentos maiores em ESG. É o ponto onde ESG deixa de ser custo e vira vantagem competitiva.</em></p>
+                </div>
+
+                <!-- EMAIL 2 INTERMEDIÁRIO -->
+                <div id="inter-email2" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 2 - D+3 (3 dias depois) 🎓</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> 72 horas após o primeiro email<br>
+                            <strong>Objetivo:</strong> Educar com webinar + Criar comunidade + Networking<br>
+                            <strong>Taxa Conversão:</strong> 5-10%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: [WEBINAR] Como passar de Intermediário para Avançado em 90 dias</h4>
+                    <p><strong>Preview Text:</strong> Convite exclusivo para <span class="variable-tag">{{NOME}}</span>: masterclass gratuita com cases reais do setor <span class="variable-tag">{{SETOR}}</span></p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p>Você está no <strong>Nível Intermediário</strong> de maturidade ESG com <span class="variable-tag">{{PONTUACAO}}</span> pontos.</p>
+
+                    <p>Isso te coloca em um grupo seleto: apenas <strong>30% das empresas brasileiras</strong> chegam a esse nível.</p>
+
+                    <p>Mas aqui está a pergunta: <strong>como chegar ao topo?</strong></p>
+
+                    <h4>🎓 Webinar Exclusivo Para Você</h4>
+                    <p>Estou te convidando para um <strong>webinar gratuito e exclusivo</strong> para empresas no Nível Intermediário:</p>
+
+                    <h4>"Do Intermediário ao Avançado: O Roadmap Definitivo"</h4>
+
+                    <p>
+                        <strong>📅 Data:</strong> [Data - próxima quarta-feira]<br>
+                        <strong>⏰ Horário:</strong> 16h00 às 17h00 (horário de Brasília)<br>
+                        <strong>💻 Formato:</strong> Online e interativo<br>
+                        <strong>🎟️ Vagas:</strong> Limitadas a 25 participantes
+                    </p>
+
+                    <h4>📚 O Que Você Vai Aprender</h4>
+
+                    <p><strong>Módulo 1: O Gap Entre Intermediário e Avançado</strong></p>
+                    <ul>
+                        <li>Por que empresas "travam" no Nível Intermediário</li>
+                        <li>Os 3 obstáculos mais comuns (e como superá-los)</li>
+                        <li>Diferença entre "fazer" e "fazer bem" em ESG</li>
+                    </ul>
+
+                    <p><strong>Módulo 2: Cases de Sucesso - Setor <span class="variable-tag">{{SETOR}}</span></strong></p>
+                    <ul>
+                        <li>Empresa A: De 14 para 19 pontos em 4 meses</li>
+                        <li>Empresa B: Como automatizou 90% dos relatórios</li>
+                        <li>Empresa C: ROI de 450% no primeiro ano</li>
+                    </ul>
+
+                    <p><strong>Módulo 3: Plano de Ação de 90 Dias</strong></p>
+                    <ul>
+                        <li>Semana 1-4: Quick wins e fundações</li>
+                        <li>Semana 5-8: Implementação e automação</li>
+                        <li>Semana 9-12: Otimização e escala</li>
+                        <li>Checklist completo (você vai receber)</li>
+                    </ul>
+
+                    <p><strong>Módulo 4: Ferramentas e Tecnologias</strong></p>
+                    <ul>
+                        <li>IA e Machine Learning para ESG</li>
+                        <li>Integrações que fazem diferença</li>
+                        <li>Dashboards avançados e preditivos</li>
+                    </ul>
+
+                    <h4>🎁 Bônus Exclusivos Para Participantes</h4>
+                    <p>
+                        ✓ <strong>[Ebook] Guia Completo: Do Intermediário ao Avançado</strong><br>
+                        ✓ <strong>[Planilha] Calculadora de ROI para melhorias</strong><br>
+                        ✓ <strong>[Template] Plano de 90 dias personalizável</strong><br>
+                        ✓ <strong>[Acesso] Grupo exclusivo no LinkedIn</strong><br>
+                        ✓ <strong>[Certificado] de participação</strong>
+                    </p>
+
+                    <h4>👥 Quem Mais Vai Estar Lá?</h4>
+                    <p>Gerentes e Diretores de:</p>
+                    <ul>
+                        <li>Sustentabilidade</li>
+                        <li>ESG</li>
+                        <li>Compliance</li>
+                        <li>Operações</li>
+                        <li>Tecnologia</li>
+                    </ul>
+
+                    <p>De empresas dos setores: <span class="variable-tag">{{SETOR}}</span>, e outros.</p>
+
+                    <p><strong>É uma ótima oportunidade de networking!</strong></p>
+
+                    <h4>🚀 Garanta Sua Vaga</h4>
+                    <p>Temos apenas <strong>25 vagas</strong> e já confirmamos 18 participantes.</p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Quero%20garantir%20minha%20vaga%20no%20webinar.%20Nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}%2C%20Email%3A%20{{EMAIL}}" class="cta-button">SIM, QUERO PARTICIPAR DO WEBINAR →</a>
+                    </p>
+
+                    <p>Ou responda este email com:</p>
+                    <ul>
+                        <li>Confirmo minha participação</li>
+                        <li>Nome completo e cargo</li>
+                    </ul>
+
+                    <p>Vamos te enviar o link de acesso 24h antes do evento.</p>
+
+                    <h4>💡 Por Que Você Deveria Participar?</h4>
+                    <p><span class="variable-tag">{{NOME}}</span>, você já investiu tempo e recursos para chegar ao Nível Intermediário.</p>
+
+                    <p>Seria uma pena estagnar aqui quando <strong>o topo está a apenas 3-5 pontos de distância</strong>.</p>
+
+                    <p>Este webinar vai te dar o mapa para chegar lá.</p>
+
+                    <p><strong>1 hora do seu tempo pode valer R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA * 1.5}}</span>/mês</strong> em otimizações para <span class="variable-tag">{{EMPRESA}}</span>.</p>
+
+                    <p>Vale a pena, não vale?</p>
+
+                    <p>Te vejo no webinar! 👋</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions<br>(11) 97636-0335</p>
+
+                    <p><em>P.S.: Todas as sessões são gravadas, mas o acesso ao replay é exclusivo para quem se inscrever. Mesmo que não possa participar ao vivo, garanta sua vaga agora.</em></p>
+                </div>
+
+                <!-- EMAIL 3 INTERMEDIÁRIO -->
+                <div id="inter-email3" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 3 - D+7 (7 dias depois) 📖</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> 7 dias após o primeiro email<br>
+                            <strong>Objetivo:</strong> Oferecer conteúdo prático + Gerar valor + Soft sell<br>
+                            <strong>Taxa Conversão:</strong> 4-6%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: [EBOOK GRÁTIS] 10 Otimizações Rápidas Para Nível Avançado</h4>
+                    <p><strong>Preview Text:</strong> Material exclusivo para <span class="variable-tag">{{EMPRESA}}</span>: da teoria à prática em gestão ESG avançada</p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p>Empresas no <strong>Nível Intermediário</strong> como <span class="variable-tag">{{EMPRESA}}</span> têm algo em comum:</p>
+
+                    <p><strong>Já sabem ONDE querem chegar, mas não têm clareza sobre O CAMINHO.</strong></p>
+
+                    <p>Por isso, criamos um material 100% prático para você.</p>
+
+                    <h4>📖 Ebook Gratuito: "10 Otimizações Rápidas Para Alcançar o Nível Avançado"</h4>
+
+                    <h4>📚 O Que Está Dentro (52 páginas)</h4>
+
+                    <p><strong>Capítulo 1: Diagnóstico Profundo</strong></p>
+                    <ul>
+                        <li>Como identificar seus gaps reais (além da pontuação)</li>
+                        <li>Matriz de priorização: o que fazer primeiro</li>
+                        <li>Ferramenta: Gap Analysis Worksheet</li>
+                    </ul>
+
+                    <p><strong>Capítulo 2: 10 Otimizações Práticas</strong></p>
+
+                    <p>
+                        ✓ <strong>Otimização #1:</strong> Automação Inteligente de Coleta<br>
+                        → Economize 15-20 horas/mês<br>
+                        → Ferramentas recomendadas<br>
+                        → Passo a passo de implementação
+                    </p>
+
+                    <p>
+                        ✓ <strong>Otimização #2:</strong> Validação Automática em Tempo Real<br>
+                        → Reduza erros em 80%+<br>
+                        → Scripts prontos para usar
+                    </p>
+
+                    <p>
+                        ✓ <strong>Otimização #3:</strong> Dashboards Preditivos<br>
+                        → Saia do reativo, entre no proativo<br>
+                        → Templates de dashboard inclusos
+                    </p>
+
+                    <p>
+                        ✓ <strong>Otimização #4:</strong> Integração de Sistemas<br>
+                        → Conecte ERP, CRM, IoT<br>
+                        → Mapa de integrações comuns
+                    </p>
+
+                    <p>
+                        ✓ <strong>Otimização #5:</strong> Machine Learning para Anomalias<br>
+                        → Detecção automática de problemas<br>
+                        → Cases reais de implementação
+                    </p>
+
+                    <p><strong>Otimizações #6-10:</strong> E mais 5 otimizações detalhadas...</p>
+
+                    <p><strong>Capítulo 3: Plano de Implementação</strong></p>
+                    <ul>
+                        <li>Cronograma de 90 dias</li>
+                        <li>Checklist de cada semana</li>
+                        <li>KPIs para medir progresso</li>
+                    </ul>
+
+                    <p><strong>Capítulo 4: ROI e Justificativa</strong></p>
+                    <ul>
+                        <li>Como calcular ROI das melhorias</li>
+                        <li>Template de apresentação para diretoria</li>
+                        <li>Estudos de caso com números reais</li>
+                    </ul>
+
+                    <p><strong>Capítulo 5: Fornecedores e Ferramentas</strong></p>
+                    <ul>
+                        <li>Top 15 ferramentas para ESG avançado</li>
+                        <li>Comparação de custos e benefícios</li>
+                        <li>Checklist de seleção de fornecedores</li>
+                    </ul>
+
+                    <h4>🎁 Bônus Exclusivos</h4>
+                    <p>Além do ebook, você também recebe:</p>
+
+                    <p>
+                        📊 <strong>[Planilha Interativa] Calculadora de ROI para ESG</strong><br>
+                        🎯 <strong>[Template] Plano de 90 Dias Editável</strong><br>
+                        📋 <strong>[Checklist] 100 Pontos de Verificação para Nível Avançado</strong><br>
+                        🎥 <strong>[Vídeo-aulas] 5 Tutoriais Práticos (45min total)</strong>
+                    </p>
+
+                    <p>
+                        <strong>Valor total do pacote: R$ 997</strong><br>
+                        <strong>Seu investimento hoje: R$ 0,00</strong>
+                    </p>
+
+                    <h4>📥 Baixe Agora (100% Gratuito)</h4>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Quero%20o%20ebook%20gratuito!%20Nome%3A%20{{NOME}}%2C%20Email%3A%20{{EMAIL}}%2C%20Empresa%3A%20{{EMPRESA}}" class="cta-button">BAIXAR EBOOK + BÔNUS GRÁTIS →</a>
+                    </p>
+
+                    <p>Vamos enviar tudo por email em até 5 minutos.</p>
+
+                    <h4>💡 Por Que Estamos Dando Isso de Graça?</h4>
+                    <p>Simples: queremos provar nosso valor <strong>antes</strong> de você investir um centavo.</p>
+
+                    <p>Se o ebook te ajudar a melhorar nem que seja 1 ponto na sua pontuação ESG, já terá valido a pena.</p>
+
+                    <p>E se você decidir que quer ajuda profissional para implementar tudo isso, estaremos aqui.</p>
+
+                    <h4>📊 Especialmente Para <span class="variable-tag">{{EMPRESA}}</span></h4>
+                    <p>Com base no seu diagnóstico, <span class="variable-tag">{{NOME}}</span>, recomendo focar especialmente em:</p>
+
+                    <p>
+                        <strong>Capítulo 2, Otimização #<span class="variable-tag">{{RECOMENDACAO_1_NUMERO}}</span>:</strong> <span class="variable-tag">{{RECOMENDACAO_1_TITULO}}</span><br>
+                        <strong>Por quê:</strong> Vai ter o maior impacto na sua pontuação (+2 pontos)
+                    </p>
+
+                    <p>
+                        <strong>Capítulo 2, Otimização #<span class="variable-tag">{{RECOMENDACAO_2_NUMERO}}</span>:</strong> <span class="variable-tag">{{RECOMENDACAO_2_TITULO}}</span><br>
+                        <strong>Por quê:</strong> Quick win que pode ser implementado em 2 semanas
+                    </p>
+
+                    <p>Marque essas páginas. São as mais relevantes para você.</p>
+
+                    <h4>🚀 Bora Otimizar?</h4>
+                    <p>Você já chegou longe sozinho.</p>
+
+                    <p>Agora, use esse material para dar o próximo salto.</p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Baixar%20ebook%20gratuito%20-%20{{NOME}}%20-%20{{EMPRESA}}" class="cta-button">QUERO O EBOOK AGORA →</a>
+                    </p>
+
+                    <p>Boa leitura e boas otimizações! 📚</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions</p>
+
+                    <p><em>P.S.: O ebook tem exemplos práticos de empresas reais do setor <span class="variable-tag">{{SETOR}}</span>. Você vai reconhecer muitos dos desafios e vai ter soluções prontas para copiar.</em></p>
+                </div>
+
+                <!-- EMAIL 4 INTERMEDIÁRIO -->
+                <div id="inter-email4" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 4 - D+14 (14 dias depois) 🔍</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> 14 dias após o primeiro email<br>
+                            <strong>Objetivo:</strong> Análise gratuita personalizada + Proposta de valor + Hard CTA<br>
+                            <strong>Taxa Conversão:</strong> 3-4%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: <span class="variable-tag">{{NOME}}</span>, analisamos a <span class="variable-tag">{{EMPRESA}}</span> - 3 melhorias rápidas identificadas</h4>
+                    <p><strong>Preview Text:</strong> Análise exclusiva: como sua empresa pode chegar a 18+ pontos em 60 dias</p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p>Faz 2 semanas que você completou o diagnóstico ESG e descobriu que <strong><span class="variable-tag">{{EMPRESA}}</span></strong> está no Nível Intermediário.</p>
+
+                    <p>Desde então, nossa equipe fez algo especial...</p>
+
+                    <h4>🔍 Análise Profunda da <span class="variable-tag">{{EMPRESA}}</span></h4>
+                    <p>Pegamos seu diagnóstico (<span class="variable-tag">{{PONTUACAO}}</span> pontos) e cruzamos com:</p>
+
+                    <p>
+                        ✓ Dados de 150+ empresas do setor <span class="variable-tag">{{SETOR}}</span><br>
+                        ✓ Benchmarks de performance<br>
+                        ✓ Melhores práticas do mercado<br>
+                        ✓ Casos de sucesso similares
+                    </p>
+
+                    <p><strong>E encontramos 3 oportunidades específicas para <span class="variable-tag">{{EMPRESA}}</span>.</strong></p>
+
+                    <h4>🎯 3 Melhorias Rápidas (60 dias)</h4>
+
+                    <p><strong>Oportunidade #1: <span class="variable-tag">{{RECOMENDACAO_1_TITULO}}</span></strong></p>
+                    <ul>
+                        <li><strong>Esforço:</strong> Médio (4-6 semanas)</li>
+                        <li><strong>Impacto:</strong> +2 pontos na pontuação</li>
+                        <li><strong>ROI estimado:</strong> 320% no primeiro ano</li>
+                        <li><strong>Investimento:</strong> R$ 8.000 - R$ 12.000</li>
+                    </ul>
+
+                    <p><strong>Oportunidade #2: <span class="variable-tag">{{RECOMENDACAO_2_TITULO}}</span></strong></p>
+                    <ul>
+                        <li><strong>Esforço:</strong> Baixo (2-3 semanas)</li>
+                        <li><strong>Impacto:</strong> +1-2 pontos na pontuação</li>
+                        <li><strong>ROI estimado:</strong> 240% no primeiro ano</li>
+                        <li><strong>Investimento:</strong> R$ 5.000 - R$ 8.000</li>
+                    </ul>
+
+                    <p><strong>Oportunidade #3: <span class="variable-tag">{{RECOMENDACAO_3_TITULO}}</span></strong></p>
+                    <ul>
+                        <li><strong>Esforço:</strong> Médio (3-4 semanas)</li>
+                        <li><strong>Impacto:</strong> +1 ponto na pontuação</li>
+                        <li><strong>ROI estimado:</strong> 180% no primeiro ano</li>
+                        <li><strong>Investimento:</strong> R$ 4.000 - R$ 6.000</li>
+                    </ul>
+
+                    <h4>📊 Plano de 60 Dias Para 18+ Pontos</h4>
+
+                    <p><strong>Semana 1-2:</strong> Implementação da Oportunidade #2 (Quick Win)</p>
+                    <p><strong>Semana 3-6:</strong> Implementação da Oportunidade #1 (Maior Impacto)</p>
+                    <p><strong>Semana 7-10:</strong> Implementação da Oportunidade #3</p>
+                    <p><strong>Semana 11-12:</strong> Otimização e validação</p>
+
+                    <p><strong>Resultado Final Esperado: 17-19 pontos</strong> (Nível Avançado)</p>
+
+                    <h4>💰 Investimento vs. Retorno</h4>
+
+                    <p>
+                        <strong>Investimento Total:</strong> R$ 17.000 - R$ 26.000<br>
+                        <strong>Economia Mensal:</strong> R$ <span class="variable-tag">{{ECONOMIA_FINANCEIRA * 1.5}}</span><br>
+                        <strong>Payback:</strong> 4-6 meses<br>
+                        <strong>ROI em 12 meses:</strong> 280-340%
+                    </p>
+
+                    <h4>🚀 Próximo Passo: Análise Gratuita Personalizada</h4>
+                    <p>Quer validar essas oportunidades e entender como implementá-las na <span class="variable-tag">{{EMPRESA}}</span>?</p>
+
+                    <p>Oferecemos uma <strong>análise gratuita de 45 minutos</strong> onde vamos:</p>
+
+                    <p>
+                        ✓ Validar as 3 oportunidades identificadas<br>
+                        ✓ Detalhar o plano de implementação de 60 dias<br>
+                        ✓ Calcular ROI específico com seus números reais<br>
+                        ✓ Responder todas as suas dúvidas<br>
+                        ✓ Entregar um roadmap executável
+                    </p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Quero%20agendar%20a%20análise%20gratuita%20personalizada.%20Nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}" class="cta-button">AGENDAR ANÁLISE GRATUITA →</a>
+                    </p>
+
+                    <h4>💡 Por Que Fizemos Essa Análise?</h4>
+                    <p>Porque empresas no Nível Intermediário como a <span class="variable-tag">{{EMPRESA}}</span> têm o maior potencial de crescimento rápido.</p>
+
+                    <p>Vocês já têm a base. Agora é só otimizar.</p>
+
+                    <p>E nossos dados mostram que <span class="variable-tag">{{EMPRESA}}</span> pode chegar ao Nível Avançado em apenas <strong>60 dias</strong>.</p>
+
+                    <p>Seria uma oportunidade desperdiçada não tentar.</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions<br>(11) 97636-0335</p>
+
+                    <p><em>P.S.: Esta análise personalizada tem validade de 30 dias. Depois disso, seus dados serão arquivados e você precisará refazer o diagnóstico. Aproveite enquanto está fresco.</em></p>
+                </div>
+
+                <!-- =================================================================== -->
+                <!-- SEQUÊNCIA AVANÇADO (17-20 pontos) -->
+                <!-- =================================================================== -->
+                
+                <section class="section" style="margin-top: 100px;">
+                    <h2 style="color: #28a745; border-bottom-color: #28a745;">🟢 SEQUÊNCIA AVANÇADO (17-20 pontos)</h2>
+                    <div class="success-box">
+                        <p><strong>Estratégia:</strong> Parceria + Inovação + Upsell + Relacionamento de Longo Prazo</p>
+                        <p><strong>Timing:</strong> T+0, D+3, D+7, D+14</p>
+                        <p><strong>Taxa de Conversão Esperada:</strong> 30-45%</p>
+                    </div>
+                </section>
+
+                <!-- EMAIL 1 AVANÇADO -->
+                <div id="avanc-email1" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 1 - IMEDIATO (T+0) 🏆</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> Enviado automaticamente após completar o diagnóstico<br>
+                            <strong>Objetivo:</strong> Reconhecimento + Oportunidades de inovação<br>
+                            <strong>Taxa Conversão:</strong> 12-18%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: <span class="variable-tag">{{NOME}}</span>, parabéns pelo nível avançado! Você está no top 10% 🏆</h4>
+                    <p><strong>Preview Text:</strong> Sua empresa alcançou excelência em ESG. Veja as oportunidades de inovação disponíveis</p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p><strong>Parabéns! 🏆</strong></p>
+
+                    <p>Seu diagnóstico ESG está completo e tenho excelentes notícias: <strong><span class="variable-tag">{{EMPRESA}}</span></strong> alcançou o <strong>Nível Avançado</strong>.</p>
+
+                    <h4>📊 Seu Resultado</h4>
+                    <p>
+                        <strong>Pontuação:</strong> <span class="variable-tag">{{PONTUACAO}}</span>/20 pontos<br>
+                        <strong>Nível de Maturidade:</strong> Avançado<br>
+                        <strong>Setor:</strong> <span class="variable-tag">{{SETOR}}</span>
+                    </p>
+
+                    <p>Você está no <strong>top 10% das empresas brasileiras</strong>. Isso demonstra comprometimento real com gestão ESG de excelência.</p>
+
+                    <h4>🎯 O Que Isso Significa</h4>
+                    <p><span class="variable-tag">{{EMPRESA}}</span> já domina:</p>
+
+                    <p>
+                        ✓ Coleta automatizada de dados ESG<br>
+                        ✓ Dashboards e relatórios em tempo real<br>
+                        ✓ Processos validados e auditáveis<br>
+                        ✓ Integração com sistemas corporativos<br>
+                        ✓ Métricas de performance bem definidas
+                    </p>
+
+                    <p><strong>Vocês fazem ESG do jeito certo.</strong></p>
+
+                    <h4>🚀 Além do Básico: Oportunidades de Inovação</h4>
+                    <p>Agora que você dominou os fundamentos, existem oportunidades avançadas de inovação:</p>
+
+                    <p><strong>1. Inteligência Artificial Preditiva</strong></p>
+                    <ul>
+                        <li>Previsão de tendências ESG antes que aconteçam</li>
+                        <li>Detecção automática de riscos e oportunidades</li>
+                        <li>Otimização de recursos baseada em ML</li>
+                    </ul>
+
+                    <p><strong>2. Integração Avançada de Dados</strong></p>
+                    <ul>
+                        <li>IoT para coleta em tempo real</li>
+                        <li>Blockchain para rastreabilidade</li>
+                        <li>APIs com parceiros e fornecedores</li>
+                    </ul>
+
+                    <p><strong>3. Benchmarking Internacional</strong></p>
+                    <ul>
+                        <li>Comparação com líderes globais</li>
+                        <li>Certificações internacionais (GRI, SASB, TCFD)</li>
+                        <li>Relatórios integrados de classe mundial</li>
+                    </ul>
+
+                    <p><strong>4. ESG como Vantagem Competitiva</strong></p>
+                    <ul>
+                        <li>Narrativas para investidores ESG</li>
+                        <li>Diferenciação no mercado</li>
+                        <li>Atração de talentos e clientes</li>
+                    </ul>
+
+                    <h4>🤝 Programa de Parceiros HupData</h4>
+                    <p>Empresas no Nível Avançado como <span class="variable-tag">{{EMPRESA}}</span> são elegíveis para nosso <strong>Programa de Parceiros</strong>.</p>
+
+                    <p><strong>Benefícios exclusivos:</strong></p>
+                    <p>
+                        ✓ Acesso antecipado a novas funcionalidades de IA<br>
+                        ✓ Suporte técnico prioritário<br>
+                        ✓ Desconto de 20% em todos os serviços<br>
+                        ✓ Co-marketing e case studies<br>
+                        ✓ Networking com outras empresas top<br>
+                        ✓ Influência no roadmap de produto
+                    </p>
+
+                    <h4>💡 Próximo Passo</h4>
+                    <p>Quer explorar essas oportunidades de inovação para <span class="variable-tag">{{EMPRESA}}</span>?</p>
+
+                    <p>Vamos agendar uma <strong>conversa estratégica de 45 minutos</strong> para discutir:</p>
+
+                    <p>
+                        ✓ Roadmap de inovação para próximos 12 meses<br>
+                        ✓ Cases de empresas do setor <span class="variable-tag">{{SETOR}}</span> usando IA em ESG<br>
+                        ✓ Detalhes do Programa de Parceiros<br>
+                        ✓ Oportunidades de co-marketing
+                    </p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Estou%20no%20Nível%20Avançado%20e%20quero%20conhecer%20as%20oportunidades%20de%20inovação.%20Nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}" class="cta-button">AGENDAR CONVERSA ESTRATÉGICA →</a>
+                    </p>
+
+                    <p>Parabéns novamente pela conquista do Nível Avançado!</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions</p>
+
+                    <p><em>P.S.: Empresas no Nível Avançado têm 3x mais chances de atrair investimentos ESG e 40% mais facilidade em conquistar novos clientes. Vocês estão no caminho certo.</em></p>
+                </div>
+
+                <!-- EMAIL 2 AVANÇADO -->
+                <div id="avanc-email2" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 2 - D+3 (3 dias depois) 🚀</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> 72 horas após o primeiro email<br>
+                            <strong>Objetivo:</strong> Exclusividade + Co-criação + Engajamento<br>
+                            <strong>Taxa Conversão:</strong> 8-12%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: [BETA] Teste novos recursos de IA antes do lançamento oficial</h4>
+                    <p><strong>Preview Text:</strong> Convite exclusivo para <span class="variable-tag">{{NOME}}</span>: seja beta tester dos recursos de IA preditiva</p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p>Tenho um convite especial para você.</p>
+
+                    <p>Como <span class="variable-tag">{{EMPRESA}}</span> está no <strong>Nível Avançado</strong>, você foi selecionado para participar do nosso <strong>Programa Beta</strong> de recursos avançados de IA.</p>
+
+                    <h4>🚀 O Que Estamos Desenvolvendo</h4>
+                    <p>Estamos lançando 3 novos recursos revolucionários para gestão ESG:</p>
+
+                    <p><strong>1. ESG Predictive Analytics (IA)</strong></p>
+                    <ul>
+                        <li>Previsão de métricas ESG com 30-60 dias de antecedência</li>
+                        <li>Alertas automáticos de riscos e oportunidades</li>
+                        <li>Recomendações de ações baseadas em ML</li>
+                    </ul>
+
+                    <p><strong>2. Smart Anomaly Detection</strong></p>
+                    <ul>
+                        <li>Detecção automática de inconsistências nos dados</li>
+                        <li>Aprendizado com padrões históricos</li>
+                        <li>Redução de 95% dos falsos positivos</li>
+                    </ul>
+
+                    <p><strong>3. ESG Benchmarking Engine</strong></p>
+                    <ul>
+                        <li>Comparação automática com peers do setor</li>
+                        <li>Identificação de gaps competitivos</li>
+                        <li>Insights acionáveis para melhorias</li>
+                    </ul>
+
+                    <h4>🎯 Por Que Você Foi Escolhido</h4>
+                    <p>Selecionamos apenas <strong>10 empresas</strong> no Brasil para o programa beta.</p>
+
+                    <p>Critérios de seleção:</p>
+                    <ul>
+                        <li>✓ Nível Avançado de maturidade ESG</li>
+                        <li>✓ Processos estruturados e dados confiáveis</li>
+                        <li>✓ Visão de inovação e melhoria contínua</li>
+                        <li>✓ Disposição para dar feedback construtivo</li>
+                    </ul>
+
+                    <p><span class="variable-tag">{{EMPRESA}}</span> atende todos esses critérios.</p>
+
+                    <h4>🎁 Benefícios de Ser Beta Tester</h4>
+
+                    <p><strong>Acesso Exclusivo:</strong></p>
+                    <ul>
+                        <li>Use os recursos 3-6 meses antes do lançamento oficial</li>
+                        <li>Acesso vitalício gratuito aos recursos beta</li>
+                        <li>Prioridade em futuras betas</li>
+                    </ul>
+
+                    <p><strong>Influência no Produto:</strong></p>
+                    <ul>
+                        <li>Suas sugestões moldarão o produto final</li>
+                        <li>Reuniões mensais com equipe de produto</li>
+                        <li>Recursos customizados para seu setor</li>
+                    </ul>
+
+                    <p><strong>Vantagens Financeiras:</strong></p>
+                    <ul>
+                        <li>30% de desconto quando lançar oficialmente</li>
+                        <li>Sem custos durante período beta (6 meses)</li>
+                        <li>Garantia de preço por 2 anos</li>
+                    </ul>
+
+                    <p><strong>Visibilidade:</strong></p>
+                    <ul>
+                        <li>Destaque como empresa inovadora</li>
+                        <li>Case study exclusivo</li>
+                        <li>Apresentação em eventos do setor</li>
+                    </ul>
+
+                    <h4>📅 Como Funciona o Programa Beta</h4>
+
+                    <p><strong>Fase 1 (Mês 1-2): Onboarding e Setup</strong></p>
+                    <ul>
+                        <li>Integração dos novos recursos</li>
+                        <li>Treinamento da equipe</li>
+                        <li>Configuração personalizada</li>
+                    </ul>
+
+                    <p><strong>Fase 2 (Mês 3-4): Uso e Feedback</strong></p>
+                    <ul>
+                        <li>Utilização intensiva dos recursos</li>
+                        <li>Reuniões quinzenais de feedback</li>
+                        <li>Ajustes e melhorias</li>
+                    </ul>
+
+                    <p><strong>Fase 3 (Mês 5-6): Otimização</strong></p>
+                    <ul>
+                        <li>Refinamento baseado no uso real</li>
+                        <li>Documentação de resultados</li>
+                        <li>Preparação para lançamento oficial</li>
+                    </ul>
+
+                    <h4>🚀 Vagas Limitadas</h4>
+                    <p>Temos <strong>10 vagas</strong> e já confirmamos <strong>7 empresas</strong>.</p>
+
+                    <p>As 3 vagas restantes serão preenchidas por ordem de inscrição.</p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Quero%20participar%20do%20programa%20beta%20de%20IA.%20Nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}%2C%20Email%3A%20{{EMAIL}}" class="cta-button">QUERO PARTICIPAR DO BETA →</a>
+                    </p>
+
+                    <p>Ou responda este email com "QUERO PARTICIPAR" e vamos agendar uma conversa.</p>
+
+                    <h4>💡 Esta é Sua Oportunidade</h4>
+                    <p><span class="variable-tag">{{NOME}}</span>, <span class="variable-tag">{{EMPRESA}}</span> já está no topo.</p>
+
+                    <p>Agora você pode estar entre os primeiros a usar IA de verdade em ESG.</p>
+
+                    <p>Enquanto o mercado ainda está descobrindo, você já estará 6 meses à frente.</p>
+
+                    <p>Vale a pena.</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions<br>(11) 97636-0335</p>
+
+                    <p><em>P.S.: O programa beta começa em 15 dias. Se você se inscrever nos próximos 3 dias, garantimos sua vaga. Depois disso, vai para lista de espera.</em></p>
+                </div>
+
+                <!-- EMAIL 3 AVANÇADO -->
+                <div id="avanc-email3" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 3 - D+7 (7 dias depois) 🤝</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> 7 dias após o primeiro email<br>
+                            <strong>Objetivo:</strong> Parceria de longo prazo + Benefícios mútuos<br>
+                            <strong>Taxa Conversão:</strong> 6-10%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: Programa de Parceiros HupData - Convite Exclusivo</h4>
+                    <p><strong>Preview Text:</strong> Convite especial para <span class="variable-tag">{{EMPRESA}}</span>: benefícios exclusivos e networking de elite</p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p><span class="variable-tag">{{EMPRESA}}</span> alcançou algo que poucas empresas conseguem: <strong>Nível Avançado em gestão ESG</strong>.</p>
+
+                    <p>Isso não é comum.</p>
+
+                    <p>E empresas assim merecem um tratamento diferenciado.</p>
+
+                    <h4>🤝 Programa de Parceiros HupData</h4>
+                    <p>Estou te convidando para fazer parte do nosso <strong>Programa de Parceiros</strong> - um grupo exclusivo de empresas líderes em ESG.</p>
+
+                    <p><strong>Não é para todo mundo.</strong> É para quem leva ESG a sério.</p>
+
+                    <h4>🎁 Benefícios Exclusivos do Programa</h4>
+
+                    <p><strong>1. Acesso Antecipado a Tecnologias</strong></p>
+                    <ul>
+                        <li>Teste novos recursos 3-6 meses antes do mercado</li>
+                        <li>Influência no roadmap de produto</li>
+                        <li>Customizações prioritárias</li>
+                    </ul>
+
+                    <p><strong>2. Vantagens Financeiras</strong></p>
+                    <ul>
+                        <li>20% de desconto permanente em todos os serviços</li>
+                        <li>Acesso gratuito a eventos e webinars premium</li>
+                        <li>Consultoria trimestral sem custo adicional</li>
+                    </ul>
+
+                    <p><strong>3. Suporte VIP</strong></p>
+                    <ul>
+                        <li>Gerente de contas dedicado</li>
+                        <li>Suporte técnico prioritário (resposta em 2h)</li>
+                        <li>Acesso direto à equipe de engenharia</li>
+                    </ul>
+
+                    <p><strong>4. Co-Marketing e Visibilidade</strong></p>
+                    <ul>
+                        <li>Case study profissional da <span class="variable-tag">{{EMPRESA}}</span></li>
+                        <li>Apresentação em eventos e conferências</li>
+                        <li>Logo no site como empresa parceira</li>
+                        <li>Destaque em materiais de marketing</li>
+                    </ul>
+
+                    <p><strong>5. Networking de Elite</strong></p>
+                    <ul>
+                        <li>Grupo exclusivo no LinkedIn com outras empresas parceiras</li>
+                        <li>Eventos trimestrais presenciais</li>
+                        <li>Conexão com líderes ESG de diferentes setores</li>
+                        <li>Fórum privado de discussão</li>
+                    </ul>
+
+                    <p><strong>6. Inteligência de Mercado</strong></p>
+                    <ul>
+                        <li>Relatórios trimestrais de tendências ESG</li>
+                        <li>Benchmarking avançado vs. mercado</li>
+                        <li>Acesso a pesquisas exclusivas</li>
+                    </ul>
+
+                    <h4>👥 Quem Já É Parceiro</h4>
+                    <p>Atualmente temos <strong>15 empresas parceiras</strong>, incluindo:</p>
+
+                    <ul>
+                        <li>2 empresas do setor <span class="variable-tag">{{SETOR}}</span></li>
+                        <li>5 empresas listadas na B3</li>
+                        <li>3 multinacionais com operações no Brasil</li>
+                        <li>Empresas de diversos setores (energia, manufatura, serviços, tech)</li>
+                    </ul>
+
+                    <p><em>Por questões de confidencialidade, só revelamos os nomes após você entrar no programa.</em></p>
+
+                    <h4>✅ Perfil Ideal de Parceiro</h4>
+                    <p>Empresas que:</p>
+                    <ul>
+                        <li>✓ Alcançaram Nível Avançado (17-20 pontos)</li>
+                        <li>✓ Veem ESG como estratégico, não apenas compliance</li>
+                        <li>✓ Querem estar na vanguarda da inovação</li>
+                        <li>✓ Valorizam networking e troca de experiências</li>
+                        <li>✓ Têm visão de longo prazo</li>
+                    </ul>
+
+                    <p><span class="variable-tag">{{EMPRESA}}</span> se encaixa perfeitamente.</p>
+
+                    <h4>💰 Investimento</h4>
+                    <p>O Programa de Parceiros tem um investimento anual de:</p>
+
+                    <p>
+                        <strong>R$ 24.000/ano</strong><br>
+                        <em>(R$ 2.000/mês)</em>
+                    </p>
+
+                    <p>Mas considerando:</p>
+                    <ul>
+                        <li>20% de desconto em serviços</li>
+                        <li>Consultoria trimestral incluída (valor: R$ 12.000/ano)</li>
+                        <li>Acesso antecipado a tecnologias</li>
+                        <li>Networking e visibilidade</li>
+                    </ul>
+
+                    <p><strong>O valor real entregue é de R$ 80.000+/ano.</strong></p>
+
+                    <p>ROI: <strong>330%+</strong></p>
+
+                    <h4>🚀 Como Funciona na Prática</h4>
+
+                    <p><strong>Mês 1: Onboarding</strong></p>
+                    <ul>
+                        <li>Reunião de boas-vindas</li>
+                        <li>Apresentação aos outros parceiros</li>
+                        <li>Acesso a todos os recursos</li>
+                    </ul>
+
+                    <p><strong>Trimestral:</strong></p>
+                    <ul>
+                        <li>Consultoria estratégica (2h)</li>
+                        <li>Relatório de benchmarking</li>
+                        <li>Evento presencial de networking</li>
+                    </ul>
+
+                    <p><strong>Contínuo:</strong></p>
+                    <ul>
+                        <li>Suporte VIP</li>
+                        <li>Acesso ao fórum privado</li>
+                        <li>Participação em betas</li>
+                    </ul>
+
+                    <h4>📅 Vagas Limitadas</h4>
+                    <p>Mantemos o programa <strong>limitado a 20 empresas</strong> para garantir qualidade.</p>
+
+                    <p>Atualmente: <strong>15/20 vagas preenchidas</strong></p>
+
+                    <p>Restam apenas <strong>5 vagas</strong>.</p>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Quero%20conhecer%20o%20Programa%20de%20Parceiros.%20Nome%3A%20{{NOME}}%2C%20Empresa%3A%20{{EMPRESA}}" class="cta-button">QUERO CONHECER O PROGRAMA →</a>
+                    </p>
+
+                    <p>Vamos agendar uma conversa de 30 minutos para:</p>
+                    <ul>
+                        <li>Detalhar todos os benefícios</li>
+                        <li>Responder suas dúvidas</li>
+                        <li>Ver se faz sentido para <span class="variable-tag">{{EMPRESA}}</span></li>
+                    </ul>
+
+                    <h4>💡 Vale a Pena?</h4>
+                    <p><span class="variable-tag">{{NOME}}</span>, você já chegou no topo.</p>
+
+                    <p>Agora é sobre:</p>
+                    <ul>
+                        <li>Manter a liderança</li>
+                        <li>Estar sempre à frente</li>
+                        <li>Fazer parte de um grupo de elite</li>
+                    </ul>
+
+                    <p>O Programa de Parceiros é para isso.</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions<br>(11) 97636-0335</p>
+
+                    <p><em>P.S.: As últimas 5 vagas devem ser preenchidas até o final do mês. Depois disso, abriremos lista de espera. Não perca essa oportunidade.</em></p>
+                </div>
+
+                <!-- EMAIL 4 AVANÇADO -->
+                <div id="avanc-email4" class="email-card">
+                    <div class="email-header">
+                        <div class="email-subject">EMAIL 4 - D+14 (14 dias depois) 📊</div>
+                        <div class="email-meta">
+                            <strong>Timing:</strong> 14 dias após o primeiro email<br>
+                            <strong>Objetivo:</strong> Co-marketing + Visibilidade + Relacionamento<br>
+                            <strong>Taxa Conversão:</strong> 4-5%
+                        </div>
+                    </div>
+
+                    <h4>📨 Assunto: <span class="variable-tag">{{NOME}}</span>, que tal um case study da <span class="variable-tag">{{EMPRESA}}</span>?</h4>
+                    <p><strong>Preview Text:</strong> Proposta de parceria: documentar e divulgar o sucesso ESG da <span class="variable-tag">{{EMPRESA}}</span></p>
+
+                    <hr>
+
+                    <p>Olá <span class="variable-tag">{{NOME}}</span>,</p>
+
+                    <p>Vou direto ao ponto.</p>
+
+                    <p><span class="variable-tag">{{EMPRESA}}</span> alcançou <strong><span class="variable-tag">{{PONTUACAO}}</span> pontos</strong> no diagnóstico ESG - Nível Avançado.</p>
+
+                    <p>Isso é excepcional.</p>
+
+                    <p>E merece ser compartilhado.</p>
+
+                    <h4>📊 Proposta: Case Study da <span class="variable-tag">{{EMPRESA}}</span></h4>
+                    <p>Gostaríamos de documentar e divulgar o sucesso de <span class="variable-tag">{{EMPRESA}}</span> em gestão ESG.</p>
+
+                    <h4>🎯 Por Que Escolhemos Você</h4>
+                    <p>De todas as empresas que fizeram o diagnóstico:</p>
+
+                    <ul>
+                        <li>Apenas <strong>10%</strong> alcançam Nível Avançado</li>
+                        <li><span class="variable-tag">{{EMPRESA}}</span> está entre os <strong>5%</strong> com pontuação acima de <span class="variable-tag">{{PONTUACAO}}</span></li>
+                        <li>No setor <span class="variable-tag">{{SETOR}}</span>, você está no <strong>top 3</strong></li>
+                    </ul>
+
+                    <p>Sua história precisa ser contada.</p>
+
+                    <h4>📝 O Que Envolve</h4>
+
+                    <p><strong>1. Entrevista (45-60 minutos)</strong></p>
+                    <ul>
+                        <li>Conversamos com você e/ou sua equipe</li>
+                        <li>Entendemos a jornada ESG da <span class="variable-tag">{{EMPRESA}}</span></li>
+                        <li>Capturamos desafios, soluções e resultados</li>
+                    </ul>
+
+                    <p><strong>2. Documentação</strong></p>
+                    <ul>
+                        <li>Nossa equipe documenta tudo profissionalmente</li>
+                        <li>Validação com você antes de publicar</li>
+                        <li>Design gráfico de alta qualidade</li>
+                    </ul>
+
+                    <p><strong>3. Produção de Conteúdo</strong></p>
+                    <ul>
+                        <li>Case study completo (PDF, 8-10 páginas)</li>
+                        <li>Vídeo depoimento (opcional, 2-3 minutos)</li>
+                        <li>Posts para LinkedIn</li>
+                        <li>Infográficos</li>
+                    </ul>
+
+                    <p><strong>4. Divulgação</strong></p>
+                    <ul>
+                        <li>Publicação no site da HupData</li>
+                        <li>Compartilhamento em redes sociais</li>
+                        <li>Email marketing para base de 5.000+ empresas</li>
+                        <li>Apresentação em eventos do setor</li>
+                        <li>Distribuição para mídia especializada</li>
+                    </ul>
+
+                    <h4>🎁 Benefícios Para <span class="variable-tag">{{EMPRESA}}</span></h4>
+
+                    <p><strong>1. Visibilidade de Marca</strong></p>
+                    <ul>
+                        <li>Exposição para milhares de potenciais clientes e parceiros</li>
+                        <li>Posicionamento como líder em ESG</li>
+                        <li>Presença em canais relevantes</li>
+                    </ul>
+
+                    <p><strong>2. Thought Leadership</strong></p>
+                    <ul>
+                        <li><span class="variable-tag">{{EMPRESA}}</span> reconhecida como referência</li>
+                        <li>Oportunidades de palestras e eventos</li>
+                        <li>Atração de talentos que valorizam ESG</li>
+                    </ul>
+
+                    <p><strong>3. Networking</strong></p>
+                    <ul>
+                        <li>Conexão com outras empresas líderes</li>
+                        <li>Convites para fóruns exclusivos</li>
+                        <li>Parcerias estratégicas</li>
+                    </ul>
+
+                    <p><strong>4. Conteúdo Pronto Para Usar</strong></p>
+                    <ul>
+                        <li>Material profissional que você pode usar</li>
+                        <li>Para site, apresentações, investidores</li>
+                        <li>Relatórios de sustentabilidade</li>
+                    </ul>
+
+                    <p><strong>5. SEO e Backlinks</strong></p>
+                    <ul>
+                        <li>Links de qualidade para seu site</li>
+                        <li>Melhoria em buscas relacionadas a ESG</li>
+                        <li>Presença digital fortalecida</li>
+                    </ul>
+
+                    <h4>📚 Exemplos de Cases Anteriores</h4>
+                    <p>Já produzimos cases de sucesso para:</p>
+
+                    <ul>
+                        <li><strong>Empresa A</strong> (Manufatura) - 50.000+ visualizações</li>
+                        <li><strong>Empresa B</strong> (Serviços) - Featured em 3 publicações especializadas</li>
+                        <li><strong>Empresa C</strong> (Tech) - Apresentado em conferência com 500+ participantes</li>
+                    </ul>
+
+                    <p><em>(Podemos compartilhar os cases completos se você quiser ver o nível de qualidade)</em></p>
+
+                    <h4>⏱️ Timeline do Projeto</h4>
+
+                    <p>
+                        <strong>Semana 1:</strong> Agendamento e preparação<br>
+                        <strong>Semana 2:</strong> Entrevista e coleta de dados<br>
+                        <strong>Semana 3-4:</strong> Produção de conteúdo<br>
+                        <strong>Semana 5:</strong> Revisão e aprovação<br>
+                        <strong>Semana 6:</strong> Lançamento e divulgação<br>
+                    </p>
+
+                    <p><strong>Total: 6 semanas do início ao lançamento</strong></p>
+
+                    <h4>💰 Investimento</h4>
+                    <p><strong>R$ 0,00</strong></p>
+
+                    <p>Isso mesmo. É <strong>100% gratuito</strong> para você.</p>
+
+                    <p>Nós investimos em produção e divulgação.</p>
+
+                    <p>Você só precisa dedicar 1 hora para a entrevista.</p>
+
+                    <h4>🚀 Vamos Fazer Isso?</h4>
+                    <p><span class="variable-tag">{{NOME}}</span>, <span class="variable-tag">{{EMPRESA}}</span> tem uma história inspiradora.</p>
+
+                    <p>Alcançar Nível Avançado não é fácil.</p>
+
+                    <p>E sua jornada pode ajudar outras empresas que estão começando.</p>
+
+                    <p>Além disso, é uma ótima oportunidade de:</p>
+                    <ul>
+                        <li>Fortalecer sua marca</li>
+                        <li>Atrair novos clientes</li>
+                        <li>Ser reconhecido como líder</li>
+                    </ul>
+
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://wa.me/5511976360335?text=Olá!%20Quero%20fazer%20o%20case%20study%20da%20{{EMPRESA}}.%20Nome%3A%20{{NOME}}%2C%20Email%3A%20{{EMAIL}}" class="cta-button">SIM, VAMOS FAZER O CASE STUDY →</a>
+                    </p>
+
+                    <p>Ou responda este email e vamos agendar uma conversa rápida para alinhar detalhes.</p>
+
+                    <h4>❓ Dúvidas Comuns</h4>
+
+                    <p><strong>Q: Preciso aprovar o conteúdo antes de publicar?</strong><br>
+                    R: Sim! Você tem total controle. Nada será publicado sem sua aprovação final.</p>
+
+                    <p><strong>Q: Posso manter algumas informações confidenciais?</strong><br>
+                    R: Absolutamente. Você define o que pode e o que não pode ser divulgado.</p>
+
+                    <p><strong>Q: Quanto tempo minha equipe precisa dedicar?</strong><br>
+                    R: Apenas 1 hora para a entrevista. O resto é com a gente.</p>
+
+                    <p><strong>Q: E se eu mudar de ideia depois?</strong><br>
+                    R: Sem problemas. Você pode desistir a qualquer momento antes da publicação.</p>
+
+                    <h4>💡 Pense Nisso</h4>
+                    <p>Quantas empresas podem dizer que estão no <strong>top 10%</strong> em gestão ESG?</p>
+
+                    <p><span class="variable-tag">{{EMPRESA}}</span> pode.</p>
+
+                    <p>E isso merece ser celebrado.</p>
+
+                    <p>Vamos fazer juntos?</p>
+
+                    <p>Atenciosamente,</p>
+                    <p><strong>Equipe HupData</strong><br>Data & AI Solutions<br>(11) 97636-0335<br>contato@hupdata.com.br</p>
+
+                    <p><em>P.S.: Estamos produzindo apenas 3 cases este trimestre. Se você topar, garantimos sua vaga. Se não, a oportunidade vai para outra empresa. Você decide.</em></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top" title="Voltar ao topo">↑</a>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Show/hide back to top button
+        window.addEventListener('scroll', () => {
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.scrollY > 300) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        // Print functionality
+        window.printPage = function() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
